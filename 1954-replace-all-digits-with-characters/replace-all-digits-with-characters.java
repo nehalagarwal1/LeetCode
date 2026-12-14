@@ -1,17 +1,11 @@
 class Solution {
     public String replaceDigits(String s) {
-        StringBuilder result = new StringBuilder();
-
-        for(int i = 0; i < s.length(); i++) {
-            if(i % 2 == 0) {
-                result.append(s.charAt(i));
-            }
-            else {
-                char input = (char)(s.charAt(i-1) + (s.charAt(i) - '0'));
-                result.append(input);
+        char[] t = s.toCharArray();
+        for (int i = 0; i < t.length; i++) {
+            if (t[i] < 65) {
+                t[i] = (char) (t[i - 1] + t[i] - 48);
             }
         }
-
-        return result.toString();
+        return new String(t);
     }
 }
